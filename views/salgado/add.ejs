@@ -1,0 +1,54 @@
+   <%-include('../cabecalho.ejs')%>
+<header>
+  <h3>Adicionar Novo Pedido</h3>
+</header>
+
+<div class="content">
+<form id="form-salgado" method="POST"
+enctype="multipart/form-data"
+autocomplete="off" action="/salgado/add/ok">
+
+  <div class="grid">
+    <div>
+      <label for="tipo">Tipo</label>
+      <select id="tipo" name="tipo" required>
+        <option value="" disabled selected>Selecione o tipo</option>
+        <option>Frito</option>
+        <option>Assado</option>
+        <option>Mini</option>
+        <option>Vegetariano</option>
+        <option>Doce</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="nome">Nome do Salgado</label>
+      <input id="nome" name="nome" type="text" placeholder="Ex: Coxinha de Frango" required>
+    </div>
+
+<div>
+      <label for="foto">Foto</label>
+      <input id="foto" name="foto"
+       type ="file">
+      
+    </div>
+
+
+    <div class="full">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" placeholder="Descreva o salgado..."></textarea>
+    </div>
+
+    <div>
+      <label for="preco">Preço (R$)</label>
+      <input id="preco" name="preco" type="number" placeholder="0,00" min="0" step="0.01" required>
+    </div>
+  </div>
+  
+  <footer>
+    <a type="button" class="btn ghost" id="btn-cancelar" href="/salgado/lst">Cancelar</a>
+    <button type="submit" class="btn primary">Adicionar Pedido</button>
+  </footer>
+</form>
+
+<%-include('../rodape.ejs')%>

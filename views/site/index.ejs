@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salgados & Derivados - Salgaderia Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff5eb 0%, #fffbf0 50%, #fff0f0 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #fed7aa;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: #7c2d12;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #ea580c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ea580c;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #7c2d12;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fed7aa;
+            color: #7c2d12;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: #7c2d12;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* Table Styles */
+        .menu-table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .menu-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table thead {
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .menu-table th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .menu-table td {
+            padding: 20px;
+            border-bottom: 1px solid #fed7aa;
+        }
+
+        .menu-table tbody tr:hover {
+            background: #fff7ed;
+        }
+
+        .menu-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .emoji-icon {
+            font-size: 32px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 18px;
+        }
+
+        .item-type {
+            display: inline-block;
+            background: #fed7aa;
+            color: #7c2d12;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .item-description {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .price {
+            color: #ea580c;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .btn-add {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #ea580c;
+        }
+
+        /* Card Grid for Combos */
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .combo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid #fed7aa;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .combo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.2);
+        }
+
+        .combo-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #fed7aa;
+        }
+
+        .combo-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .combo-title {
+            font-size: 24px;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .combo-client {
+            background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .combo-details {
+            margin-bottom: 25px;
+        }
+
+        .combo-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #4b5563;
+        }
+
+        .combo-info-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            width: 35px;
+        }
+
+        .combo-inclusos {
+            background: #fff7ed;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .combo-inclusos h4 {
+            color: #7c2d12;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .combo-inclusos ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .combo-inclusos li {
+            color: #6b7280;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .combo-inclusos li:before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .combo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 2px solid #fed7aa;
+        }
+
+        .combo-price {
+            font-size: 28px;
+            color: #ea580c;
+            font-weight: 700;
+        }
+
+        /* Payment Badge */
+        .payment-badge {
+            background: #22c55e;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .payment-badge.pending {
+            background: #eab308;
+        }
+
+        .payment-badge.cash {
+            background: #10b981;
+        }
+
+        .payment-badge.card {
+            background: #3b82f6;
+        }
+
+        .payment-badge.pix {
+            background: #06b6d4;
+        }
+
+        /* Volume Badge */
+        .volume-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .menu-table {
+                font-size: 14px;
+            }
+
+            .menu-table th,
+            .menu-table td {
+                padding: 12px 8px;
+            }
+
+            .combo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #7c2d12;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: #fed7aa;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🥐</div>
+                    <div class="logo-text">
+                        <h1>Salgados & Derivados</h1>
+                        <p>Salgaderia Premium</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#salgados">Salgados</a></li>
+                        <li><a href="#combos">Combos</a></li>
+                        <li><a href="#bebidas">Bebidas</a></li>
+                        <li><a href="#sobremesas">Sobremesas</a></li>
+                    </ul>
+                </nav>
+                <a href="tel:11999999999" class="btn-primary">📞 (53) 99876-5432</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <span class="badge">🔥 Promoção Especial - 10% OFF na primeira compra</span>
+            <h1>Salgados & Derivados🥟</h1>
+            <p>Os melhores salgados da região com ingredientes frescos e de qualidade!</p>
+        </div>
+    </section>
+
+    <!-- SALGADOS: TIPO, NOME, DESCRIÇÃO E PREÇO -->
+    <section id="salgados" class="section">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>🥐 Nossos Salgados</h2>
+                <p>Tipo, Nome, Descrição e Preço</p>
+            </div>
+
+            <div class="menu-table">
+
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Nome & Descrição</th>
+                            <th>Preço</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% salgados.forEach (salgado => { %>
+                        <tr>
+                            <td>
+                                <span class="emoji-icon"><img src= "<%=salgado.foto%>" width="150" height="150"></span>
+                                <span class="item-type"><%=salgado.tipo%></span>
+                            </td>
+                            <td>
+                                <div class="item-name"><%=salgado.nome%></div>
+                                <div class="item-description"><%=salgado.descricao%></div>
+                            </td>
+                            <td><span class="price"><%=salgado.preco%></span></td>
+                            <td><button class="btn-add">Adicionar 🛒</button></td>
+                        </tr>
+                           <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBOS: CLIENTE, QUANTIDADE, INCLUSOS E PREÇO -->
+    <section id="combos" class="section" style="background: rgba(255, 255, 255, 0.5);">
+        <div class="container">
+            <div class="section-title">
+                <h2>🎁 Combos Especiais</h2>
+                <p>Cliente, Quantidade, Inclusos e Preço</p>
+             </div>
+
+            <div class="menu-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Quantidade</th>
+                            <th>Inclusos</th>
+                            <th>Preço</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                          <% combos.forEach (combo => { %>
+                        <tr>
+                            <td>
+                                <span class="item-type"><%=combo.cliente%></span>
+                            </td>
+
+                            <td>
+                                <div class="item-number"><%=combo.quantidade%></div>
+                            </td>
+
+                            <td>
+                                <div class="item-description"><%=combo.incluso%></div>
+                            </td>
+
+                            <td><span class="price"><%=combo.preco%></span> </td>
+
+                           <td><button class="btn-add">Adicionar 🛒</button></td>
+                        </tr>
+                           <% }) %>
+                        <tr>
+                            <td>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEBIDAS: TIPO, NOME, VOLUME(ML) E PREÇO -->
+    <section id="bebidas" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>🥤 Bebidas</h2>
+                <p>Tipo, Nome, Volume (ml) e Preço</p>
+            </div>
+
+            <div class="menu-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Nome</th>
+                            <th>Volume</th>
+                            <th>Preço</th>
+                            <th>Foto</th>
+                            <th>Ação</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                          <% bebidas.forEach (bebida => { %>
+                        <tr>
+                            <td>
+                                <span class="item-type"><%=bebida.tipo%></span>
+                            </td>
+
+                            <td>
+                                <div class="item-name"><%=bebida.nome%></div>
+                            </td>
+
+                            <td>
+                                <div class="item-description"><%=bebida.volumeML%></div>
+                            </td>
+
+ </td>
+                            <td><span class="price"><%=bebida.preco%></span></td>
+                            
+                            <td>
+                                    <div class="item-foto"></div><img src= "<%=bebida.foto%>" width="150" height="150"></span>
+                            </td>
+                            <td><button class="btn-add">Adicionar 🛒</button></td>
+                        </tr>
+                           <% }) %>
+                        <tr>
+                            <td>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBREMESAS: PEDIDO, SABOR, PREÇO E PAGAMENTO -->
+   <section id="sobremesas" class="section" style="background: rgba(255, 255, 255, 0.5);">
+    <div class="container">
+        <div class="section-title">
+            <h2>🍰 Sobremesas</h2>
+            <p>Pedido, Sabor, Preço e Pagamento</p>
+        </div>
+
+        <div class="menu-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Sabor</th>
+                        <th>Preço</th>
+                        <th>Pagamento</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% sobremesas.forEach(sobremesa => { %>
+                        <tr>
+                            <td>
+                                <div class="item-name"><%= sobremesa.pedido %></div>
+                            </td>
+
+                            <td>
+                                <span class="item-type"><%= sobremesa.sabor %></span>
+                            </td>
+
+                            <td>
+                                <span class="price"><%= sobremesa.preco %></span>
+                            </td>
+
+                            <td>
+                                <span class="payment-badge cash"><%= sobremesa.pagamento %></span>
+                            </td>
+
+                            <td>
+                                <button class="btn-add">Adicionar 🛒</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>📍 Rua General Osório, 289 – Centro, Bagé – RS</p>
+            <p>📞 (53) 99876-5432 | 📧 contato@salgadosederi.com</p>
+            <p style="margin-top: 20px;">© 2024 Salgados & Derivados - Todos os direitos reservados 🥐</p>
+            <p style="color: #fdba74;">Feito com 💛 e muito sabor</p>
+        </div>
+    </footer>
+</body>
+</html>
